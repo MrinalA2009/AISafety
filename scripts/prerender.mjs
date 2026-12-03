@@ -18,31 +18,22 @@ const root = join(__dirname, "..");
 const ORIGIN = "https://mrinalA2009.github.io";
 const BASE   = "/AISafety";
 
+// Routes are derived from the data files so new workshops, decks, and posts are
+// never missed. Slugs are read with a regex to avoid importing TypeScript.
+import { readFileSync } from "node:fs";
+const slugsIn = (file, re) => [...readFileSync(join(root, file), "utf8").matchAll(re)].map((m) => m[1]);
+const workshopSlugs = slugsIn("src/data/workshops.ts", /^\s{4}slug: "([^"]+)"/gm);
+const deckIds = slugsIn("src/data/slideDecks.ts", /^\s{4}id: "([^"]+)"/gm);
+const postSlugs = slugsIn("src/data/blogPosts.ts", /^\s{4}slug: "([^"]+)"/gm);
+
 // Each route is rendered as BASE + route + "/"  (TanStack Start requires trailing slash)
 const ROUTES = [
-  "/",
-  "/about",
-  "/research",
-  "/resources",
-  "/contact",
-  "/workshops",
-  "/workshops/ai-and-the-future-of-the-job-market",
-  "/workshops/can-you-trust-ai-dublin-library",
-  "/workshops/social-engineering-with-ai",
-  "/workshops/prompt-engineering",
-  "/workshops/can-you-trust-ai-july-27-india",
-  "/workshops/can-you-trust-ai-july-11",
-  "/workshops/school-ai-literacy-workshop-india",
-  "/slides",
-  "/slides/can-you-trust-ai",
-  "/slides/prompt-engineering",
-  "/slides/social-engineering",
-  "/slides/job-market",
-  "/blog",
-  "/wolf",
-  "/wolf/research",
-  "/wolf/experience",
-  "/wolf/citations",
+  "/", "/about", "/research", "/resources", "/contact",
+  "/impact", "/host", "/clear", "/press", "/press/one-pager",
+  "/workshops", ...workshopSlugs.map((s) => `/workshops/${s}`),
+  "/slides", ...deckIds.map((d) => `/slides/${d}`),
+  "/blog", ...postSlugs.map((p) => `/blog/${p}`),
+  "/wolf", "/wolf/research", "/wolf/experience", "/wolf/citations",
 ];
 
 console.log("⚙  Pre-rendering routes for GitHub Pages…\n");
@@ -95,3 +86,16 @@ for (const route of ROUTES) {
 }
 
 console.log("\n✅  Pre-rendering complete.\n");
+
+// sitemap.xml and robots.txt with absolute URLs under the GitHub Pages base path
+const today = new Date().toISOString().slice(0, 10);
+const urls = ROUTES.map((r) => `  <url><loc>${ORIGIN.replace("mrinalA2009", "mrinala2009")}${BASE}${r === "/" ? "/" : r + "/"}</loc><lastmod>${today}</lastmod></url>`);
+writeFileSync(
+  join(root, "dist/client/sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`,
+);
+writeFileSync(
+  join(root, "dist/client/robots.txt"),
+  `User-agent: *\nAllow: /\n\nSitemap: https://mrinala2009.github.io${BASE}/sitemap.xml\n`,
+);
+console.log(`✅  sitemap.xml (${ROUTES.length} URLs) and robots.txt written.`);

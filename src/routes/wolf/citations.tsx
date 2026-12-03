@@ -1,24 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "../../lib/seo";
 import { Reveal } from "../../components/Reveal";
 import { PageHeader } from "../../components/wolf/PageHeader";
 import { PAPERS, CITATION_COUNT } from "../../data/citations";
 
 export const Route = createFileRoute("/wolf/citations")({
-  head: () => ({
-    meta: [
-      { title: "Citations - WOLF" },
-      {
-        name: "description",
-        content:
-          "Papers citing WOLF (arXiv 2512.09187) - research building on WOLF's framework for studying deception, trust, social reasoning, and hidden-information behavior in LLMs.",
-      },
-      { property: "og:title", content: "WOLF Citations" },
-      {
-        property: "og:description",
-        content: "11 papers citing WOLF - arXiv 2512.09187.",
-      },
-    ],
-  }),
+  head: () =>
+    seo({ path: "/wolf/citations/", title: "Citations - WOLF", description: "Papers citing WOLF (arXiv 2512.09187), research building on WOLF's framework for studying deception, trust, and hidden-information behavior in LLMs." }),
   component: Citations,
 });
 

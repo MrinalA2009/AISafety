@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { seo } from "../../../lib/seo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { SLIDE_DECKS } from "../../../data/slideDecks";
 import { SLIDE_ALT } from "../../../data/slideAlt";
@@ -10,14 +11,10 @@ export const Route = createFileRoute("/_main/slides/$deck")({
     if (!deck) throw notFound();
     return deck;
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} slides - Ethos.AI` },
-          { name: "description", content: loaderData.blurb },
-        ]
-      : [],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? seo({ path: `/slides/${loaderData.id}/`, title: `${loaderData.title} slides - Ethos.AI`, description: loaderData.blurb })
+      : { meta: [] },
   component: DeckPage,
 });
 

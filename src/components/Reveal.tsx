@@ -17,6 +17,7 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   return (
     <div
       ref={ref}
+      data-reveal
       className={className}
       style={{
         opacity: shown ? 1 : 0,

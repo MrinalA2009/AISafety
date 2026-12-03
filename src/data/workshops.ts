@@ -56,6 +56,8 @@ export type WorkshopImage = {
   /** Required: descriptive alt text */
   alt: string;
   caption?: string;
+  width?: number;
+  height?: number;
 };
 
 export type WorkshopLink = { label: string; url: string };
@@ -69,11 +71,40 @@ export type Workshop = {
   dateLabel: string;
   /** Only set once confirmed against the event record */
   time?: string;
-  format: "Zoom" | "In person" | "Online";
+  format: "Zoom" | "In person" | "Online" | "Classroom, taught over Zoom";
+  /**
+   * How the session actually reached the audience. "remote-to-classroom" means
+   * the instructor taught over Zoom while the audience sat together in a room.
+   */
+  delivery: "in-person" | "remote" | "remote-to-classroom";
+  /** Plain-language label for `delivery`, shown on the page */
+  deliveryLabel: string;
   location: string;
+  /** Country where the audience was (documented countries only) */
+  country: "United States" | "India" | "Online";
+  /** Who the session was for */
+  audience?: string;
   /** Mrinal's role in the session */
   role: string;
-  guest?: { name: string; credit: string };
+  guest?: { name: string; credit: string; kind?: "guest" | "cohost" };
+  /** Organizer and instructor roles, when they differ from `role` */
+  organizer?: string;
+  /** Headcount. Only set once confirmed. `status` says how well it is supported. */
+  attendance?: { count: number; status: "verified" | "self-reported" };
+  /** What participants should be able to do afterwards */
+  objectives?: string[];
+  /** Hands-on activities and live demonstrations */
+  activities?: string[];
+  /** Feedback or outcomes specific to this session */
+  outcomes?: string;
+  /** Third-party or official pages that confirm the event happened */
+  verification?: WorkshopLink[];
+  /** Public recording URL, only once one exists */
+  recordingUrl?: string;
+  /** Short note shown under the photos, e.g. the consent status */
+  photoNote?: string;
+  /** Longer case-study narrative, one paragraph per entry */
+  caseStudy?: { heading: string; body: string }[];
   recap: string;
   topics: string[];
   /** Add approved photos here. Empty means a placeholder is shown. */
@@ -81,7 +112,7 @@ export type Workshop = {
   /** Only add links that exist (listing, recording, slides). */
   links: WorkshopLink[];
   /** Link to a section of another page on this site, e.g. the CLEAR lesson */
-  related?: { label: string; to: "/workshops" | "/slides"; hash?: string };
+  related?: { label: string; to: "/workshops" | "/slides" | "/clear"; hash?: string };
   featured?: boolean;
 };
 
@@ -99,6 +130,9 @@ export const WORKSHOPS: Workshop[] = [
     dateLabel: "November 21, 2026",
     time: "5:00 to 6:00 PM Pacific",
     format: "Online",
+    delivery: "remote",
+    deliveryLabel: "Remote (live online)",
+    country: "Online",
     location: "Online",
     role: "Organizer and host",
     guest: {
@@ -121,9 +155,26 @@ export const WORKSHOPS: Workshop[] = [
     isoDate: "2026-10-19",
     dateLabel: "October 19, 2026",
     format: "In person",
+    delivery: "in-person",
+    deliveryLabel: "In person, presented live at the library",
+    country: "United States",
+    audience: "Students and families from the Dublin community",
     location: "Dublin Library, Dublin, California",
     role: "Co-led with Abbas Raza",
-    guest: { name: "Abbas Raza", credit: "Co-host" },
+    guest: { name: "Abbas Raza", credit: "Co-host", kind: "cohost" },
+    organizer: "Organized and presented by Mrinal Agarwal with co-host Abbas Raza",
+    objectives: [
+      "Tell the difference between a confident AI answer and a checked one",
+      "Write a clearer question using the CLEAR method",
+      "Pause and verify a message before acting on it (the PAUSE strategy)",
+    ],
+    activities: [
+      "Live comparison of two plausible AI answers, checked against a source",
+      "Demo 1, Health: a question about intermittent fasting written with the CLEAR method, with the answer reviewed on screen",
+      "The PAUSE strategy for pressure, scams, and impersonation messages",
+      "Open questions from the audience",
+    ],
+    photoNote: "Photos from the session itself. Audience members are shown from behind.",
     recap:
       "A free community session that brought the question into a public setting, where students and families asked practical questions about AI answers, misinformation, scams, and smarter prompting.",
     topics: [
@@ -131,8 +182,31 @@ export const WORKSHOPS: Workshop[] = [
       "The CLEAR method for asking better questions",
       "Misinformation and scams",
     ],
-    images: [],
+    images: [
+      {
+        src: "/workshops/dublin-library-1.jpg",
+        alt: "Mrinal Agarwal and co-host Abbas Raza seated in front of a wall-sized screen showing the slide Demo 1: Health, with an AI answer about intermittent fasting split into three panels",
+        caption: "Demo 1, Health: Mrinal Agarwal and co-host Abbas Raza beside the projected prompt and AI answer.",
+        width: 1080,
+        height: 1378,
+      },
+      {
+        src: "/workshops/dublin-library-2.jpg",
+        alt: "A presenter standing beside a screen showing the PAUSE slide while seated audience members face the screen",
+        caption: "The PAUSE slide: delay, analyze, use another channel, share nothing sensitive, escalate and report.",
+        width: 907,
+        height: 1600,
+      },
+    ],
     links: [
+      {
+        label: "Alameda County Library event listing",
+        url: "https://aclibrary.bibliocommons.com/events/6ab1af5c3dd190003e739d06",
+      },
+    ],
+    related: { label: "Use the CLEAR guide at home", to: "/clear" },
+    featured: true,
+    verification: [
       {
         label: "Alameda County Library event listing",
         url: "https://aclibrary.bibliocommons.com/events/6ab1af5c3dd190003e739d06",
@@ -145,6 +219,9 @@ export const WORKSHOPS: Workshop[] = [
     isoDate: "2026-09-12",
     dateLabel: "September 12, 2026",
     format: "Zoom",
+    delivery: "remote",
+    deliveryLabel: "Remote (Zoom)",
+    country: "Online",
     location: "Online (Zoom)",
     role: "Organizer and host",
     guest: { name: "Mohini Soodan", credit: "Guest speaker" },
@@ -165,6 +242,9 @@ export const WORKSHOPS: Workshop[] = [
     dateLabel: "August 30, 2026",
     time: "11:00 AM Pacific",
     format: "Zoom",
+    delivery: "remote",
+    deliveryLabel: "Remote (Zoom)",
+    country: "Online",
     location: "Online (Zoom)",
     role: "Instructor",
     recap:
@@ -184,6 +264,9 @@ export const WORKSHOPS: Workshop[] = [
     dateLabel: "July 27, 2026",
     time: "11:30 AM India time",
     format: "Zoom",
+    delivery: "remote",
+    deliveryLabel: "Remote (Zoom), session for participants in India",
+    country: "India",
     location: "Online (Zoom), India session",
     role: "Instructor",
     recap:
@@ -203,6 +286,9 @@ export const WORKSHOPS: Workshop[] = [
     dateLabel: "July 11, 2026",
     time: "11:00 AM Pacific",
     format: "Zoom",
+    delivery: "remote",
+    deliveryLabel: "Remote (Zoom)",
+    country: "Online",
     location: "Online (Zoom)",
     role: "Instructor",
     recap:
@@ -220,7 +306,11 @@ export const WORKSHOPS: Workshop[] = [
     title: "AI Literacy Workshop at Bonne Anne PS School",
     isoDate: "2026-07-25",
     dateLabel: "July 25, 2026",
-    format: "In person",
+    format: "Classroom, taught over Zoom",
+    delivery: "remote-to-classroom",
+    deliveryLabel: "In-person classroom audience, instructor teaching remotely over Zoom",
+    country: "India",
+    audience: "School students",
     location: "Bonne Anne PS School, India",
     role: "Instructor",
     recap:
@@ -241,8 +331,33 @@ export const WORKSHOPS: Workshop[] = [
       { src: "/workshops/bonne-anne-8.jpg", alt: "Wide view of the school hall with students seated near the projection screen" },
     ],
     links: [],
-    related: { label: "Try the CLEAR method for checking AI answers", to: "/workshops", hash: "clear" },
+    related: { label: "Try the CLEAR method for checking AI answers", to: "/clear" },
     featured: true,
+    verification: [],
+    photoNote:
+      "Photographs from the session in the school hall. Please confirm student photos are cleared for public use before widening their use.",
+    caseStudy: [
+      {
+        heading: "The gap",
+        body: "Students at Bonne Anne PS School already knew about tools like ChatGPT and had questions about how they worked. What was missing was a plain explanation of how these tools produce answers and when an answer needs checking.",
+      },
+      {
+        heading: "Reaching out",
+        body: "Mrinal contacted the school administration directly. The school agreed to set aside a class period for an introductory AI workshop, at no cost to the school.",
+      },
+      {
+        heading: "Preparing the lesson",
+        body: "The session used the opening Can You Trust AI? deck, which starts from a question students can answer without any technical background: which of two plausible answers would you trust, and why?",
+      },
+      {
+        heading: "In the classroom",
+        body: "Mrinal taught over Zoom while the students sat together in the school hall, with the slides projected for the room and teachers present. This was a remote session for an in-person classroom, not a visit in person.",
+      },
+      {
+        heading: "Student questions and access",
+        body: "The session gave students time to ask their own questions about a tool they were already curious about. Because it was free and delivered remotely, a school in India could host it without travel or cost.",
+      },
+    ],
   },
 ];
 

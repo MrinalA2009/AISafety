@@ -42,14 +42,14 @@ export const MILESTONES = [
   {
     year: "2025",
     tag: "Recognition",
-    title: "NeurIPS Spotlight",
-    desc: "WOLF research was spotlighted at NeurIPS 2025 in San Diego, reaching an audience of 400+ researchers, educators, and industry professionals. Key finding: AI agents produced deceptive statements in 31% of strategic opportunities, with peer detection reaching 71 to 73% precision.",
+    title: "NeurIPS 2025 MTI-LLM Workshop Spotlight",
+    desc: "The WOLF paper was a spotlight at the NeurIPS 2025 Workshop on Multi-Turn Interactions in Large Language Models (MTI-LLM) in San Diego. In WOLF's simulated Werewolf games, agents playing werewolves made deceptive statements in 31% of their turns, and peer detection reached 71 to 73% precision. These are results about that game setup, not about AI systems in general.",
   },
   {
     year: "2026 - Present",
     tag: "Education",
     title: "Community AI Literacy Workshops",
-    desc: "Running the free Can You Trust AI? workshop series: seven sessions since July 2026, on Zoom, at Dublin Library, and at a school in India, with guest speakers on scams, prompting, and the job market. The goal: make the skills for checking AI accessible to everyone, not just researchers.",
+    desc: "Running the free Can You Trust AI? workshop series: seven documented sessions since July 2026, on Zoom, in person at the Dublin Library, and at a school in India (taught over Zoom to a classroom), with guest speakers on scams, prompting, and the job market. The goal: make the skills for checking AI accessible to everyone, not just researchers.",
     current: true,
   },
   {

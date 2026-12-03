@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 const items = [
   { to: "/", label: "Home" },
   { to: "/workshops", label: "Workshops" },
+  { to: "/impact", label: "Impact" },
   { to: "/slides", label: "Slides" },
+  { to: "/clear", label: "CLEAR" },
   { to: "/resources", label: "Resources" },
   { to: "/blog", label: "Blog" },
   { to: "/research", label: "Research" },
@@ -36,14 +38,14 @@ export function MainNav() {
           <span className="font-display font-semibold tracking-tight text-[15px]">Ethos.AI</span>
         </Link>
 
-        <ul className="hidden md:flex items-center gap-0.5 relative">
-          {items.map((it) => {
+        <ul className="hidden lg:flex items-center gap-0.5 relative">
+          {items.filter((it) => it.to !== "/").map((it) => {
             const active = pathname === it.to;
             return (
               <li key={it.to}>
                 <Link
                   to={it.to}
-                  className={`relative inline-flex items-center px-3.5 py-1.5 rounded-full text-[12.5px] tracking-wide transition-colors duration-300 ${
+                  className={`relative inline-flex items-center px-3 py-1.5 rounded-full text-[12.5px] tracking-wide transition-colors duration-300 ${
                     active ? "text-primary-foreground" : "text-foreground/65 hover:text-foreground"
                   }`}
                 >
@@ -58,15 +60,22 @@ export function MainNav() {
         <div className="flex items-center gap-1">
           <Link
             to="/wolf"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-black/10 px-3.5 py-1.5 text-[12px] font-medium tracking-wide text-foreground/80 hover:border-black/20 hover:text-foreground transition"
+            className="hidden xl:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium tracking-wide text-foreground/70 hover:text-foreground transition"
           >
-            Explore WOLF Research
-            <span className="opacity-70">↗</span>
+            WOLF <span className="opacity-70">↗</span>
+          </Link>
+          <Link
+            to="/host"
+            className="hidden sm:inline-flex items-center rounded-full bg-primary px-4 py-2 text-[12px] font-medium tracking-wide text-primary-foreground shadow-sm hover:shadow-md transition"
+          >
+            Host a workshop
           </Link>
           <button
             onClick={() => setMobileOpen(v => !v)}
-            className="md:hidden h-9 w-9 inline-flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-black/5"
-            aria-label="Toggle menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            className="lg:hidden h-9 w-9 inline-flex flex-col items-center justify-center gap-1.5 rounded-full hover:bg-black/5"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
             <span className={`h-px w-4 bg-foreground transition-transform ${mobileOpen ? "translate-y-[3px] rotate-45" : ""}`} />
             <span className={`h-px w-4 bg-foreground transition-transform ${mobileOpen ? "-translate-y-[3px] -rotate-45" : ""}`} />
@@ -76,9 +85,9 @@ export function MainNav() {
 
       {/* Mobile drawer */}
       <div
-        className={`md:hidden mt-2 bg-white border border-black/5 rounded-3xl overflow-hidden shadow-lg transition-all duration-400 ${
-          mobileOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0 pointer-events-none"
-        }`}
+        id="mobile-menu"
+        hidden={!mobileOpen}
+        className="lg:hidden mt-2 bg-white border border-black/5 rounded-3xl overflow-hidden shadow-lg"
       >
         <ul className="py-2">
           {items.map((it) => {
@@ -98,7 +107,13 @@ export function MainNav() {
             );
           })}
           <li className="border-t border-black/5 mt-1 pt-1">
-            <Link to="/wolf" className="flex items-center justify-between px-5 py-3 text-sm text-primary font-medium">
+            <Link to="/host" className="flex items-center justify-between px-5 py-3 text-sm text-primary font-medium">
+              Host a workshop
+            </Link>
+            <Link to="/press" className="flex items-center justify-between px-5 py-3 text-sm text-foreground/80">
+              Press kit
+            </Link>
+            <Link to="/wolf" className="flex items-center justify-between px-5 py-3 text-sm text-foreground/80">
               Explore WOLF Research ↗
             </Link>
           </li>

@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Reveal } from "../../components/Reveal";
+import { seo } from "../../lib/seo";
 import { Button } from "../../components/main/Button";
 
 export const Route = createFileRoute("/_main/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact - Ethos.AI" },
-      { name: "description", content: "Get in touch about workshops, partnerships, or speaking invitations." },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/contact/",
+      title: "Contact - Ethos.AI",
+      description: "Get in touch about workshops, partnerships, or speaking invitations.",
+    }),
   component: ContactPage,
 });
 
@@ -23,8 +24,12 @@ function ContactPage() {
         <p className="mt-5 max-w-md mx-auto text-muted-foreground leading-relaxed">
           Want a free workshop for your school, library, or community group? Tell us about your audience and what you would like to cover. We also welcome partnership and speaking invitations.
         </p>
-        <div className="mt-8">
-          <Button href="mailto:smmrinal2009@gmail.com" variant="primary">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button href="/host" variant="primary">Host a workshop</Button>
+          <Button href="/press" variant="ghost">Press kit</Button>
+        </div>
+        <div className="mt-4">
+          <Button href="mailto:smmrinal2009@gmail.com" variant="ghost">
             smmrinal2009@gmail.com
           </Button>
         </div>

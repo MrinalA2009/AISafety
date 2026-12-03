@@ -1,17 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "../../lib/seo";
 import { Reveal } from "../../components/Reveal";
 import { PageHeader } from "../../components/wolf/PageHeader";
 import { ROLES } from "../../data/wolfResearch";
 
 export const Route = createFileRoute("/wolf/research")({
-  head: () => ({
-    meta: [
-      { title: "Research - WOLF" },
-      { name: "description", content: "An interactive walkthrough of the WOLF research paper: methodology, trust dynamics, and findings on AI deception." },
-      { property: "og:title", content: "WOLF Research" },
-      { property: "og:description", content: "Methodology, trust dynamics, and findings." },
-    ],
-  }),
+  head: () =>
+    seo({ path: "/wolf/research/", title: "Research - WOLF", description: "An interactive walkthrough of the WOLF research paper: methodology, trust dynamics, and findings on AI deception in simulated Werewolf games." }),
   component: Research,
 });
 

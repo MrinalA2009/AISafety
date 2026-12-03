@@ -1,15 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "../../lib/seo";
 import { useState } from "react";
 import { Reveal } from "../../components/Reveal";
 import { RESOURCES, RESOURCE_TYPE_LABELS, type Resource } from "../../data/resources";
 
 export const Route = createFileRoute("/_main/resources")({
-  head: () => ({
-    meta: [
-      { title: "Resources - Ethos.AI" },
-      { name: "description", content: "Workshop recordings, slides, guides, and templates for AI literacy and safety." },
-    ],
-  }),
+  head: () =>
+    seo({ path: "/resources/", title: "Resources - Ethos.AI", description: "Workshop recordings, slides, guides, and templates for AI literacy and safety." }),
   component: ResourcesPage,
 });
 

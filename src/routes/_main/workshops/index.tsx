@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
+import { seo } from "../../../lib/seo";
 import { Reveal } from "../../../components/Reveal";
 import { Button } from "../../../components/main/Button";
 import { ImpactStrip } from "../../../components/main/ImpactStrip";
@@ -10,14 +11,12 @@ import { CLEAR_STEPS, CLEAR_NOTE } from "../../../data/clear";
 import { LEARN_CARDS, AUDIENCES, WORKSHOP_TOPICS, TAGS, sortedWorkshops, type Workshop } from "../../../data/workshops";
 
 export const Route = createFileRoute("/_main/workshops/")({
-  head: () => ({
-    meta: [
-      { title: "Workshop Archive - Ethos.AI" },
-      { name: "description", content: "Every Can You Trust AI? workshop so far: dates, guests, recaps, and photos." },
-      { property: "og:title", content: "AI Literacy & Safety Workshops - Ethos.AI" },
-      { property: "og:description", content: "Every free, student-led Can You Trust AI? session so far, with the people who joined us along the way." },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/workshops/",
+      title: "Workshop Archive - Ethos.AI",
+      description: "Every free Can You Trust AI? workshop so far: dates, delivery format, guests, recaps, slides, and photos.",
+    }),
   component: WorkshopsPage,
 });
 
@@ -203,12 +202,12 @@ function ResearchSection() {
               31%
             </div>
             <p className="mt-5 text-sm font-mono tracking-[0.14em] text-muted-foreground/70 uppercase">
-              Deceptive statements in strategic interactions
+              Werewolf-role turns that were deceptive
             </p>
             <div className="mt-6 h-px hairline" />
             <p className="mt-6 text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto">
-              AI agents produced deceptive statements in nearly 1 out of every 3 opportunities
-              during strategic interactions across 100 experimental runs.
+              In WOLF's simulated Werewolf games, agents playing werewolves made deceptive statements in
+              about 1 in 3 turns across 100 runs. This describes that game setup, not AI systems in general.
             </p>
           </div>
         </Reveal>
@@ -478,7 +477,7 @@ function InstructorSection() {
                 Mrinal Agarwal is a senior at Emerald High School in Dublin, California, and an AI safety
                 and interpretability researcher. He designed the curriculum, drafted the slides and
                 practice exercises, coordinated outreach and registration, and brought in guest speakers
-                for each session. His research on AI deception and reasoning was spotlighted at NeurIPS.
+                for each session. His WOLF paper on AI deception was a spotlight at the NeurIPS 2025 MTI-LLM Workshop.
               </p>
               <div className="mt-7 flex flex-wrap gap-2">
                 {TAGS.map((tag) => (

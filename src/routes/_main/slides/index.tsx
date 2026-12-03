@@ -1,15 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { seo } from "../../../lib/seo";
 import { Reveal } from "../../../components/Reveal";
 import { SLIDE_DECKS } from "../../../data/slideDecks";
 import { assetUrl } from "../../../lib/assetUrl";
 
 export const Route = createFileRoute("/_main/slides/")({
-  head: () => ({
-    meta: [
-      { title: "Workshop Slides - Ethos.AI" },
-      { name: "description", content: "Click through the slides from each Can You Trust AI? workshop, right in your browser." },
-    ],
-  }),
+  head: () =>
+    seo({ path: "/slides/", title: "Workshop Slides - Ethos.AI", description: "Click through the slides from each Can You Trust AI? workshop, right in your browser." }),
   component: SlidesPage,
 });
 

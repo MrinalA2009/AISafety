@@ -1,18 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { seo } from "../../lib/seo";
 import { useEffect, useRef, useState } from "react";
 import { WolfNetwork } from "../../components/wolf/WolfNetwork";
 import { MagneticButton } from "../../components/wolf/MagneticButton";
 import { Reveal } from "../../components/Reveal";
 
 export const Route = createFileRoute("/wolf/")({
-  head: () => ({
-    meta: [
-      { title: "WOLF - Understanding Deception in Artificial Intelligence" },
-      { name: "description", content: "A research platform studying deception, trust, and social reasoning in LLMs. arXiv 2512.09187." },
-      { property: "og:title", content: "WOLF - Understanding Deception in AI" },
-      { property: "og:description", content: "Research by Mrinal Agarwal, arXiv 2512.09187" },
-    ],
-  }),
+  head: () =>
+    seo({ path: "/wolf/", title: "WOLF - Understanding Deception in Artificial Intelligence", description: "A research platform studying deception, trust, and social reasoning in LLMs. A spotlight at the NeurIPS 2025 MTI-LLM Workshop. arXiv 2512.09187." }),
   component: Home,
 });
 

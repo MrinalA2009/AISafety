@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { RouteTransition } from "../components/RouteTransition";
+import { seo } from "../lib/seo";
 
 function NotFoundComponent() {
   return (
@@ -59,28 +60,33 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Ethos.AI - AI Literacy, Safety & Research" },
-      { name: "description", content: "AI safety and literacy workshops, resources, blog, and research - including WOLF, a research project studying deception and trust in LLMs." },
-      { name: "author", content: "Mrinal Agarwal" },
-      { property: "og:title", content: "Ethos.AI - AI Literacy, Safety & Research" },
-      { property: "og:description", content: "Workshops, resources, blog, and research on AI safety and literacy." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap",
-      },
-    ],
-  }),
+  head: () => {
+    const base = seo({
+      path: "/",
+      title: "Ethos.AI - Free AI literacy workshops: Can You Trust AI?",
+      description:
+        "Ethos.AI is a youth-led AI literacy initiative founded in Dublin, California. Free, research-backed workshops on checking AI answers, spotting scams, and using AI responsibly.",
+    });
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "author", content: "Mrinal Agarwal" },
+        { name: "theme-color", content: "#2563eb" },
+        ...base.meta,
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", type: "image/svg+xml", href: `${import.meta.env.BASE_URL}favicon.svg` },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap",
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -98,8 +104,13 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         {/* Must run before React hydration to fix URL before router reads it */}
         <script dangerouslySetInnerHTML={{ __html: spaRedirectRestore }} />
+        {/* Without JavaScript, scroll-reveal content must still be visible. */}
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body>
+        <a href="#main" className="skip-link">Skip to main content</a>
         {children}
         <Scripts />
       </body>

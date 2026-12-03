@@ -10,7 +10,7 @@ function MainLayout() {
   return (
     <>
       <MainNav />
-      <main className="relative">
+      <main id="main" tabIndex={-1} className="relative outline-none">
         <Outlet />
       </main>
       <MainFooter />

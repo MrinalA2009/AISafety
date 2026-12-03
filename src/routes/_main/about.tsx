@@ -3,17 +3,17 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal } from "../../components/Reveal";
 import { Button } from "../../components/main/Button";
 import { RESEARCH_CARDS, MILESTONES } from "../../data/about";
-import { SESSIONS_HOSTED, REPORTED_PARTICIPANTS, REPORTED_COUNTRIES, REPORTED_AS_OF } from "../../data/impactStats";
+import { StatTile } from "../../components/main/ImpactStrip";
+import { DOCUMENTED_STATS, SELF_REPORTED_STATS } from "../../data/impactStats";
+import { seo } from "../../lib/seo";
 
 export const Route = createFileRoute("/_main/about")({
-  head: () => ({
-    meta: [
-      { title: "About - Ethos.AI" },
-      { name: "description", content: "Mrinal Agarwal is an AI safety researcher studying deception, trust, and reasoning in AI systems, and building public AI literacy through workshops and education." },
-      { property: "og:title", content: "About - Ethos.AI" },
-      { property: "og:description", content: "Building safer and more trustworthy AI through research, education, and public engagement." },
-    ],
-  }),
+  head: () =>
+    seo({
+      path: "/about/",
+      title: "About the founder - Ethos.AI",
+      description: "Mrinal Agarwal founded Ethos.AI, a youth-led AI literacy initiative in Dublin, California, after researching deception in language models.",
+    }),
   component: About,
 });
 
@@ -296,7 +296,7 @@ function SelectedWorkSection() {
               Eight agents. One hundred runs. Seven thousand statements measured.
             </p>
             <div className="mt-6 flex items-center gap-3 font-mono text-[10px] tracking-[0.2em] text-muted-foreground/60">
-              <span className="text-primary/80">NeurIPS Spotlight</span>
+              <span className="text-primary/80">NeurIPS 2025 MTI-LLM Workshop, Spotlight</span>
               <span className="h-3 w-px bg-black/15" />
               <span>arXiv 2512.09187</span>
             </div>
@@ -355,72 +355,20 @@ function CommunityImpactSection() {
               <span className="text-foreground/45">the lab.</span>
             </h2>
             <p className="mt-7 text-base text-muted-foreground leading-relaxed">
-              Research should benefit the people most affected by it. I have spent four years
-              teaching, presenting, and building tools that make AI safety research accessible
-              to communities far outside academia.
+              Research should benefit the people most affected by it. Through the free Can You
+              Trust AI? workshops, I teach what the research shows to students, families, and
+              community members who would not otherwise read it.
             </p>
           </div>
         </Reveal>
 
         <div className="grid grid-cols-2 gap-4">
-          <StatCard value={SESSIONS_HOSTED} label="Workshops Hosted" />
-          <StatCard value={REPORTED_PARTICIPANTS} suffix="+" label={`Participants (as of ${REPORTED_AS_OF})`} />
-          <StatCard value={REPORTED_COUNTRIES} label="Countries" />
-          <StatCard value="NeurIPS" label="Spotlight Research" />
+          {[DOCUMENTED_STATS[0], SELF_REPORTED_STATS[0], DOCUMENTED_STATS[1], DOCUMENTED_STATS[3]].map((s) => (
+            <StatTile key={s.id} stat={s} />
+          ))}
         </div>
       </div>
     </section>
-  );
-}
-
-function StatCard({ value, suffix = "", label }: { value: number | string; suffix?: string; label: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [triggered, setTriggered] = useState(false);
-  const [count, setCount] = useState(0);
-  const numericValue = typeof value === "number" ? value : 0;
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setTriggered(true); },
-      { threshold: 0.5 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!triggered || typeof value !== "number") return;
-    let raf: number;
-    const start = performance.now();
-    const dur = 1800;
-    const step = (now: number) => {
-      const p = Math.min((now - start) / dur, 1);
-      setCount(Math.round((1 - Math.pow(1 - p, 3)) * numericValue));
-      if (p < 1) raf = requestAnimationFrame(step);
-    };
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [triggered, numericValue, value]);
-
-  const display = typeof value === "number" ? `${count}${suffix}` : value;
-
-  return (
-    <Reveal>
-      <div ref={ref} className="bg-white border border-black/5 shadow-sm relative overflow-hidden rounded-3xl p-8 text-center group hover:-translate-y-1 hover:shadow-md transition-all duration-500 cursor-default">
-        <div className="absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-          <div className="absolute inset-0 bg-accent/4" />
-        </div>
-        <div className="font-display font-light text-primary leading-none"
-          style={{ fontSize: "clamp(2.8rem,7vw,4.5rem)" }}>
-          {display}
-        </div>
-        <div className="mt-3 font-mono text-[10px] tracking-[0.22em] text-muted-foreground/55 uppercase leading-snug">
-          {label}
-        </div>
-      </div>
-    </Reveal>
   );
 }
 

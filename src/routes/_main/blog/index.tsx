@@ -1,14 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { seo } from "../../../lib/seo";
 import { Reveal } from "../../../components/Reveal";
 import { BLOG_POSTS } from "../../../data/blogPosts";
 
 export const Route = createFileRoute("/_main/blog/")({
-  head: () => ({
-    meta: [
-      { title: "Blog - Ethos.AI" },
-      { name: "description", content: "Articles on AI safety, AI literacy, and workshop updates." },
-    ],
-  }),
+  head: () =>
+    seo({ path: "/blog/", title: "Blog - Ethos.AI", description: "Articles on AI safety, AI literacy, and workshop updates." }),
   component: BlogPage,
 });
 

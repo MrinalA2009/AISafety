@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://mrinala2009.github.io/AISafety/sitemap.xml

@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WolfRouteImport } from './routes/wolf'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ExperienceRouteImport } from './routes/experience'
 import { Route as CitationsRouteImport } from './routes/citations'
 import { Route as MainRouteImport } from './routes/_main'
@@ -21,23 +20,23 @@ import { Route as WolfExperienceRouteImport } from './routes/wolf/experience'
 import { Route as WolfCitationsRouteImport } from './routes/wolf/citations'
 import { Route as MainResourcesRouteImport } from './routes/_main/resources'
 import { Route as MainResearchRouteImport } from './routes/_main/research'
+import { Route as MainImpactRouteImport } from './routes/_main/impact'
+import { Route as MainHostRouteImport } from './routes/_main/host'
 import { Route as MainContactRouteImport } from './routes/_main/contact'
+import { Route as MainClearRouteImport } from './routes/_main/clear'
 import { Route as MainAboutRouteImport } from './routes/_main/about'
 import { Route as MainWorkshopsIndexRouteImport } from './routes/_main/workshops/index'
 import { Route as MainSlidesIndexRouteImport } from './routes/_main/slides/index'
+import { Route as MainPressIndexRouteImport } from './routes/_main/press/index'
 import { Route as MainBlogIndexRouteImport } from './routes/_main/blog/index'
 import { Route as MainWorkshopsSlugRouteImport } from './routes/_main/workshops/$slug'
 import { Route as MainSlidesDeckRouteImport } from './routes/_main/slides/$deck'
+import { Route as MainPressOnePagerRouteImport } from './routes/_main/press/one-pager'
 import { Route as MainBlogSlugRouteImport } from './routes/_main/blog/$slug'
 
 const WolfRoute = WolfRouteImport.update({
   id: '/wolf',
   path: '/wolf',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExperienceRoute = ExperienceRouteImport.update({
@@ -89,9 +88,24 @@ const MainResearchRoute = MainResearchRouteImport.update({
   path: '/research',
   getParentRoute: () => MainRoute,
 } as any)
+const MainImpactRoute = MainImpactRouteImport.update({
+  id: '/impact',
+  path: '/impact',
+  getParentRoute: () => MainRoute,
+} as any)
+const MainHostRoute = MainHostRouteImport.update({
+  id: '/host',
+  path: '/host',
+  getParentRoute: () => MainRoute,
+} as any)
 const MainContactRoute = MainContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => MainRoute,
+} as any)
+const MainClearRoute = MainClearRouteImport.update({
+  id: '/clear',
+  path: '/clear',
   getParentRoute: () => MainRoute,
 } as any)
 const MainAboutRoute = MainAboutRouteImport.update({
@@ -109,6 +123,11 @@ const MainSlidesIndexRoute = MainSlidesIndexRouteImport.update({
   path: '/slides/',
   getParentRoute: () => MainRoute,
 } as any)
+const MainPressIndexRoute = MainPressIndexRouteImport.update({
+  id: '/press/',
+  path: '/press/',
+  getParentRoute: () => MainRoute,
+} as any)
 const MainBlogIndexRoute = MainBlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -124,6 +143,11 @@ const MainSlidesDeckRoute = MainSlidesDeckRouteImport.update({
   path: '/slides/$deck',
   getParentRoute: () => MainRoute,
 } as any)
+const MainPressOnePagerRoute = MainPressOnePagerRouteImport.update({
+  id: '/press/one-pager',
+  path: '/press/one-pager',
+  getParentRoute: () => MainRoute,
+} as any)
 const MainBlogSlugRoute = MainBlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
@@ -134,10 +158,12 @@ export interface FileRoutesByFullPath {
   '/': typeof MainIndexRoute
   '/citations': typeof CitationsRoute
   '/experience': typeof ExperienceRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wolf': typeof WolfRouteWithChildren
   '/about': typeof MainAboutRoute
+  '/clear': typeof MainClearRoute
   '/contact': typeof MainContactRoute
+  '/host': typeof MainHostRoute
+  '/impact': typeof MainImpactRoute
   '/research': typeof MainResearchRoute
   '/resources': typeof MainResourcesRoute
   '/wolf/citations': typeof WolfCitationsRoute
@@ -145,18 +171,22 @@ export interface FileRoutesByFullPath {
   '/wolf/research': typeof WolfResearchRoute
   '/wolf/': typeof WolfIndexRoute
   '/blog/$slug': typeof MainBlogSlugRoute
+  '/press/one-pager': typeof MainPressOnePagerRoute
   '/slides/$deck': typeof MainSlidesDeckRoute
   '/workshops/$slug': typeof MainWorkshopsSlugRoute
   '/blog/': typeof MainBlogIndexRoute
+  '/press/': typeof MainPressIndexRoute
   '/slides/': typeof MainSlidesIndexRoute
   '/workshops/': typeof MainWorkshopsIndexRoute
 }
 export interface FileRoutesByTo {
   '/citations': typeof CitationsRoute
   '/experience': typeof ExperienceRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/about': typeof MainAboutRoute
+  '/clear': typeof MainClearRoute
   '/contact': typeof MainContactRoute
+  '/host': typeof MainHostRoute
+  '/impact': typeof MainImpactRoute
   '/research': typeof MainResearchRoute
   '/resources': typeof MainResourcesRoute
   '/wolf/citations': typeof WolfCitationsRoute
@@ -165,9 +195,11 @@ export interface FileRoutesByTo {
   '/': typeof MainIndexRoute
   '/wolf': typeof WolfIndexRoute
   '/blog/$slug': typeof MainBlogSlugRoute
+  '/press/one-pager': typeof MainPressOnePagerRoute
   '/slides/$deck': typeof MainSlidesDeckRoute
   '/workshops/$slug': typeof MainWorkshopsSlugRoute
   '/blog': typeof MainBlogIndexRoute
+  '/press': typeof MainPressIndexRoute
   '/slides': typeof MainSlidesIndexRoute
   '/workshops': typeof MainWorkshopsIndexRoute
 }
@@ -176,10 +208,12 @@ export interface FileRoutesById {
   '/_main': typeof MainRouteWithChildren
   '/citations': typeof CitationsRoute
   '/experience': typeof ExperienceRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wolf': typeof WolfRouteWithChildren
   '/_main/about': typeof MainAboutRoute
+  '/_main/clear': typeof MainClearRoute
   '/_main/contact': typeof MainContactRoute
+  '/_main/host': typeof MainHostRoute
+  '/_main/impact': typeof MainImpactRoute
   '/_main/research': typeof MainResearchRoute
   '/_main/resources': typeof MainResourcesRoute
   '/wolf/citations': typeof WolfCitationsRoute
@@ -188,9 +222,11 @@ export interface FileRoutesById {
   '/_main/': typeof MainIndexRoute
   '/wolf/': typeof WolfIndexRoute
   '/_main/blog/$slug': typeof MainBlogSlugRoute
+  '/_main/press/one-pager': typeof MainPressOnePagerRoute
   '/_main/slides/$deck': typeof MainSlidesDeckRoute
   '/_main/workshops/$slug': typeof MainWorkshopsSlugRoute
   '/_main/blog/': typeof MainBlogIndexRoute
+  '/_main/press/': typeof MainPressIndexRoute
   '/_main/slides/': typeof MainSlidesIndexRoute
   '/_main/workshops/': typeof MainWorkshopsIndexRoute
 }
@@ -200,10 +236,12 @@ export interface FileRouteTypes {
     | '/'
     | '/citations'
     | '/experience'
-    | '/sitemap.xml'
     | '/wolf'
     | '/about'
+    | '/clear'
     | '/contact'
+    | '/host'
+    | '/impact'
     | '/research'
     | '/resources'
     | '/wolf/citations'
@@ -211,18 +249,22 @@ export interface FileRouteTypes {
     | '/wolf/research'
     | '/wolf/'
     | '/blog/$slug'
+    | '/press/one-pager'
     | '/slides/$deck'
     | '/workshops/$slug'
     | '/blog/'
+    | '/press/'
     | '/slides/'
     | '/workshops/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/citations'
     | '/experience'
-    | '/sitemap.xml'
     | '/about'
+    | '/clear'
     | '/contact'
+    | '/host'
+    | '/impact'
     | '/research'
     | '/resources'
     | '/wolf/citations'
@@ -231,9 +273,11 @@ export interface FileRouteTypes {
     | '/'
     | '/wolf'
     | '/blog/$slug'
+    | '/press/one-pager'
     | '/slides/$deck'
     | '/workshops/$slug'
     | '/blog'
+    | '/press'
     | '/slides'
     | '/workshops'
   id:
@@ -241,10 +285,12 @@ export interface FileRouteTypes {
     | '/_main'
     | '/citations'
     | '/experience'
-    | '/sitemap.xml'
     | '/wolf'
     | '/_main/about'
+    | '/_main/clear'
     | '/_main/contact'
+    | '/_main/host'
+    | '/_main/impact'
     | '/_main/research'
     | '/_main/resources'
     | '/wolf/citations'
@@ -253,9 +299,11 @@ export interface FileRouteTypes {
     | '/_main/'
     | '/wolf/'
     | '/_main/blog/$slug'
+    | '/_main/press/one-pager'
     | '/_main/slides/$deck'
     | '/_main/workshops/$slug'
     | '/_main/blog/'
+    | '/_main/press/'
     | '/_main/slides/'
     | '/_main/workshops/'
   fileRoutesById: FileRoutesById
@@ -264,7 +312,6 @@ export interface RootRouteChildren {
   MainRoute: typeof MainRouteWithChildren
   CitationsRoute: typeof CitationsRoute
   ExperienceRoute: typeof ExperienceRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WolfRoute: typeof WolfRouteWithChildren
 }
 
@@ -275,13 +322,6 @@ declare module '@tanstack/react-router' {
       path: '/wolf'
       fullPath: '/wolf'
       preLoaderRoute: typeof WolfRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/experience': {
@@ -354,11 +394,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainResearchRouteImport
       parentRoute: typeof MainRoute
     }
+    '/_main/impact': {
+      id: '/_main/impact'
+      path: '/impact'
+      fullPath: '/impact'
+      preLoaderRoute: typeof MainImpactRouteImport
+      parentRoute: typeof MainRoute
+    }
+    '/_main/host': {
+      id: '/_main/host'
+      path: '/host'
+      fullPath: '/host'
+      preLoaderRoute: typeof MainHostRouteImport
+      parentRoute: typeof MainRoute
+    }
     '/_main/contact': {
       id: '/_main/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof MainContactRouteImport
+      parentRoute: typeof MainRoute
+    }
+    '/_main/clear': {
+      id: '/_main/clear'
+      path: '/clear'
+      fullPath: '/clear'
+      preLoaderRoute: typeof MainClearRouteImport
       parentRoute: typeof MainRoute
     }
     '/_main/about': {
@@ -382,6 +443,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainSlidesIndexRouteImport
       parentRoute: typeof MainRoute
     }
+    '/_main/press/': {
+      id: '/_main/press/'
+      path: '/press'
+      fullPath: '/press/'
+      preLoaderRoute: typeof MainPressIndexRouteImport
+      parentRoute: typeof MainRoute
+    }
     '/_main/blog/': {
       id: '/_main/blog/'
       path: '/blog'
@@ -403,6 +471,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MainSlidesDeckRouteImport
       parentRoute: typeof MainRoute
     }
+    '/_main/press/one-pager': {
+      id: '/_main/press/one-pager'
+      path: '/press/one-pager'
+      fullPath: '/press/one-pager'
+      preLoaderRoute: typeof MainPressOnePagerRouteImport
+      parentRoute: typeof MainRoute
+    }
     '/_main/blog/$slug': {
       id: '/_main/blog/$slug'
       path: '/blog/$slug'
@@ -415,28 +490,38 @@ declare module '@tanstack/react-router' {
 
 interface MainRouteChildren {
   MainAboutRoute: typeof MainAboutRoute
+  MainClearRoute: typeof MainClearRoute
   MainContactRoute: typeof MainContactRoute
+  MainHostRoute: typeof MainHostRoute
+  MainImpactRoute: typeof MainImpactRoute
   MainResearchRoute: typeof MainResearchRoute
   MainResourcesRoute: typeof MainResourcesRoute
   MainIndexRoute: typeof MainIndexRoute
   MainBlogSlugRoute: typeof MainBlogSlugRoute
+  MainPressOnePagerRoute: typeof MainPressOnePagerRoute
   MainSlidesDeckRoute: typeof MainSlidesDeckRoute
   MainWorkshopsSlugRoute: typeof MainWorkshopsSlugRoute
   MainBlogIndexRoute: typeof MainBlogIndexRoute
+  MainPressIndexRoute: typeof MainPressIndexRoute
   MainSlidesIndexRoute: typeof MainSlidesIndexRoute
   MainWorkshopsIndexRoute: typeof MainWorkshopsIndexRoute
 }
 
 const MainRouteChildren: MainRouteChildren = {
   MainAboutRoute: MainAboutRoute,
+  MainClearRoute: MainClearRoute,
   MainContactRoute: MainContactRoute,
+  MainHostRoute: MainHostRoute,
+  MainImpactRoute: MainImpactRoute,
   MainResearchRoute: MainResearchRoute,
   MainResourcesRoute: MainResourcesRoute,
   MainIndexRoute: MainIndexRoute,
   MainBlogSlugRoute: MainBlogSlugRoute,
+  MainPressOnePagerRoute: MainPressOnePagerRoute,
   MainSlidesDeckRoute: MainSlidesDeckRoute,
   MainWorkshopsSlugRoute: MainWorkshopsSlugRoute,
   MainBlogIndexRoute: MainBlogIndexRoute,
+  MainPressIndexRoute: MainPressIndexRoute,
   MainSlidesIndexRoute: MainSlidesIndexRoute,
   MainWorkshopsIndexRoute: MainWorkshopsIndexRoute,
 }
@@ -463,7 +548,6 @@ const rootRouteChildren: RootRouteChildren = {
   MainRoute: MainRouteWithChildren,
   CitationsRoute: CitationsRoute,
   ExperienceRoute: ExperienceRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WolfRoute: WolfRouteWithChildren,
 }
 export const routeTree = rootRouteImport

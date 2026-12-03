@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { seo } from "../../../lib/seo";
 import { Reveal } from "../../../components/Reveal";
 import { BLOG_POSTS } from "../../../data/blogPosts";
 
@@ -8,14 +9,10 @@ export const Route = createFileRoute("/_main/blog/$slug")({
     if (!post) throw notFound();
     return post;
   },
-  head: ({ loaderData }) => ({
-    meta: loaderData
-      ? [
-          { title: `${loaderData.title} - Ethos.AI` },
-          { name: "description", content: loaderData.excerpt },
-        ]
-      : [],
-  }),
+  head: ({ loaderData }) =>
+    loaderData
+      ? seo({ path: `/blog/${loaderData.slug}/`, title: `${loaderData.title} - Ethos.AI`, description: loaderData.excerpt, type: "article" })
+      : { meta: [] },
   component: BlogPostPage,
 });
 

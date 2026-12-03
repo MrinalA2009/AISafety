@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { seo } from "../../lib/seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState, useRef } from "react";
 import { WOLF_DEMO_EVENTS } from "../../data/wolfDemoGame";
@@ -8,12 +9,8 @@ import { ROLE_COLORS, PLAYERS } from "../../lib/wolfTypes";
 import type { PlayerState, ReplayEvent, GameSnapshot, ObserverAnalysis } from "../../lib/wolfTypes";
 
 export const Route = createFileRoute("/wolf/experience")({
-  head: () => ({
-    meta: [
-      { title: "Experience WOLF - Simulation Replay" },
-      { name: "description", content: "Replay an actual WOLF multi-agent simulation. Watch agents debate, deceive, and vote in real time." },
-    ],
-  }),
+  head: () =>
+    seo({ path: "/wolf/experience/", title: "Experience WOLF - Simulation Replay", description: "Replay an actual WOLF multi-agent simulation. Watch agents debate, deceive, and vote in real time." }),
   component: ExperiencePage,
 });
 
