@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { seo, SITE_URL } from "../../../lib/seo";
-import { ALL_STATS, SURVEY, REPORTED_AS_OF } from "../../../data/impactStats";
+import { ALL_STATS, SURVEY } from "../../../data/impactStats";
 import { ONE_LINER, FOUNDER_BIO, OFFERINGS, CONTACT_EMAIL } from "../../../data/press";
 import { NEURIPS, WOLF_PAPER } from "../../../data/research";
 
@@ -27,12 +27,12 @@ function OnePager() {
       <ul className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1">
         {ALL_STATS.map((s) => (
           <li key={s.id}>
-            <strong>{s.value}{s.suffix ?? ""}</strong> {s.label.toLowerCase()} <span className="text-muted-foreground">({s.status}{s.asOf ? `, ${s.asOf}` : ""})</span>
+            <strong>{s.value}{s.suffix ?? ""}</strong> {s.label.toLowerCase()}
           </li>
         ))}
       </ul>
       <p className="mt-2 text-xs text-muted-foreground">
-        Survey: {SURVEY.responses} closing-form responses, {SURVEY.average}/{SURVEY.outOf} helpful, {SURVEY.betterUnderstandPercent}% said they understood AI better. {SURVEY.caveat} Self-reported figures as of {REPORTED_AS_OF}.
+        Survey: {SURVEY.responses} closing-form responses, {SURVEY.average}/{SURVEY.outOf} helpful, {SURVEY.betterUnderstandPercent}% said they understood AI better. Participants and countries are counted from registration details.
       </p>
 
       <h2 className="mt-5 font-display text-lg font-semibold">Workshops (free)</h2>

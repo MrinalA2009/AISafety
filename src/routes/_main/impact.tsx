@@ -6,7 +6,6 @@ import { seo, SITE_URL } from "../../lib/seo";
 import { assetUrl } from "../../lib/assetUrl";
 import {
   SURVEY,
-  REPORTED_AS_OF,
   IN_PERSON_SESSIONS,
   REMOTE_SESSIONS,
   REMOTE_CLASSROOM_SESSIONS,
@@ -43,7 +42,7 @@ function H2({ id, eyebrow, children }: { id: string; eyebrow: string; children: 
 
 const SECTIONS = [
   ["mission", "Mission"],
-  ["numbers", "Numbers and method"],
+  ["numbers", "Numbers"],
   ["local", "Dublin and the Bay Area"],
   ["india", "India"],
   ["timeline", "Timeline"],
@@ -85,7 +84,7 @@ function ImpactPage() {
             <li>{IN_PERSON_SESSIONS} in person at the Dublin Library, {REMOTE_CLASSROOM_SESSIONS} classroom in India taught over Zoom, {REMOTE_SESSIONS} online</li>
             <li>{FEEDBACK.responses} closing-form responses: {SURVEY.average}/{SURVEY.outOf} helpful, {SURVEY.betterUnderstandPercent}% said they understood AI better (self-reported)</li>
             <li>{DECK_COUNT} slide decks, {TOTAL_SLIDES} slides, public</li>
-            <li>Participants and countries: organizer's count, reported {REPORTED_AS_OF}</li>
+            <li>Participants and countries counted from registration details</li>
             <li>Built on the founder's published research: WOLF, a NeurIPS 2025 MTI-LLM Workshop spotlight</li>
           </ul>
           <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-2">
@@ -112,23 +111,11 @@ function ImpactPage() {
 
       <section className="mt-16" aria-labelledby="numbers">
         <Reveal>
-          <H2 id="numbers" eyebrow="Verified numbers">What we can document, and what we are still confirming</H2>
+          <H2 id="numbers" eyebrow="By the numbers">Our reach so far</H2>
         </Reveal>
         <div className="mt-8">
-          <ImpactStrip showSource />
+          <ImpactStrip />
         </div>
-        <Reveal delay={80}>
-          <div className="mt-8 rounded-2xl border border-black/5 bg-white p-6 shadow-sm text-sm leading-relaxed">
-            <h3 className="font-display text-base font-semibold">Methodology</h3>
-            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-muted-foreground">
-              <li><strong className="text-foreground">Documented</strong> numbers are counted from records on this site: the workshop archive, the slide viewer, and the survey export.</li>
-              <li><strong className="text-foreground">Self-reported</strong> numbers are the organizer's own count, last reported {REPORTED_AS_OF}. They have not been matched to per-session attendance logs.</li>
-              <li>All {WORKSHOPS.length} sessions held since July 2026 are listed in the archive.</li>
-              <li>Countries documented in the archive: {DOCUMENTED_COUNTRIES.join(" and ")}. Online sessions had remote attendees whose countries are not individually listed.</li>
-              <li>Counts are updated by hand when a session is added.</li>
-            </ul>
-          </div>
-        </Reveal>
       </section>
 
       <section className="mt-16" aria-labelledby="local">

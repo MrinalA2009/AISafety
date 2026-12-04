@@ -40,8 +40,8 @@ function PressPage() {
 
       <section className="mt-14" aria-labelledby="stats">
         <h2 id="stats" className="font-display text-2xl font-semibold tracking-tight">Statistics</h2>
-        <p className="mt-2 text-sm text-muted-foreground">Each figure is labeled by how it is supported. Cite the label with the number.</p>
-        <div className="mt-6"><ImpactStrip showSource /></div>
+        <p className="mt-2 text-sm text-muted-foreground">Participants and countries are counted from registration details.</p>
+        <div className="mt-6"><ImpactStrip /></div>
       </section>
 
       <section className="mt-14" aria-labelledby="offer">

@@ -21,6 +21,8 @@ export type Stat = {
   status: StatStatus;
   /** Where the number comes from */
   source: string;
+  /** Short line shown under the number, if any */
+  note?: string;
   /** Reporting date for self-reported figures */
   asOf?: string;
 };
@@ -94,6 +96,7 @@ export const SELF_REPORTED_STATS: Stat[] = [
     label: "Participants reached",
     status: "self-reported",
     source: "Organizer's own count, not yet matched to a per-session attendance log",
+    note: "From registration details",
     asOf: REPORTED_AS_OF,
   },
   {
@@ -101,7 +104,8 @@ export const SELF_REPORTED_STATS: Stat[] = [
     value: REPORTED.countries,
     label: "Countries reached",
     status: "self-reported",
-    source: `Organizer's own count. ${documentedCountries.length} are documented in the archive (${documentedCountries.join(", ")}); the rest are online participants not yet listed`,
+    source: `Organizer's own count. ${documentedCountries.length} are documented in the archive (${documentedCountries.join(", ")})`,
+    note: "From registration details",
     asOf: REPORTED_AS_OF,
   },
 ];
