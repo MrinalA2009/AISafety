@@ -1,241 +1,121 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
-import { seo } from "../../../lib/seo";
+import type { ReactNode } from "react";
 import { Reveal } from "../../../components/Reveal";
 import { Button } from "../../../components/main/Button";
-import { ImpactStrip } from "../../../components/main/ImpactStrip";
 import { WorkshopPhoto } from "../../../components/main/WorkshopPhoto";
 import { deckForWorkshop } from "../../../data/slideDecks";
-import { FEEDBACK } from "../../../data/feedback";
 import { CLEAR_STEPS, CLEAR_NOTE } from "../../../data/clear";
-import { LEARN_CARDS, AUDIENCES, WORKSHOP_TOPICS, TAGS, sortedWorkshops, type Workshop } from "../../../data/workshops";
+import { WORKSHOP_TOPICS, sortedWorkshops, type Workshop } from "../../../data/workshops";
+import { SURVEY, SESSIONS_HOSTED, TOTAL_SLIDES, DECK_COUNT } from "../../../data/impactStats";
+import { seo } from "../../../lib/seo";
 
 export const Route = createFileRoute("/_main/workshops/")({
   head: () =>
     seo({
       path: "/workshops/",
       title: "Workshop Archive - Ethos.AI",
-      description: "Every free Can You Trust AI? workshop so far: dates, delivery format, guests, recaps, slides, and photos.",
+      description:
+        "Every free Can You Trust AI? workshop so far: dates, delivery format, guests, recaps, slides, and photos.",
     }),
   component: WorkshopsPage,
 });
 
-function WorkshopsPage() {
-  const archiveRef = useRef<HTMLElement>(null);
+const SECTION = "mx-auto max-w-6xl px-6 py-16";
+const CARD = "rounded-3xl border border-black/5 bg-white shadow-sm";
 
-  const scrollTo = (ref: React.RefObject<HTMLElement | null>) => {
-    ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+function SectionHeader({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
+  return (
+    <Reveal>
+      <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">{eyebrow}</div>
+      <h2 className="mt-4 max-w-3xl font-display text-3xl md:text-4xl font-semibold tracking-tight text-balance">
+        {title}
+      </h2>
+      {intro && <p className="mt-3 max-w-2xl text-sm text-muted-foreground leading-relaxed">{intro}</p>}
+    </Reveal>
+  );
+}
+
+function WorkshopsPage() {
+  const all = sortedWorkshops();
+  const featured = all.filter((w) => w.featured);
+  const archive = all.filter((w) => !w.featured);
+  const first = all[all.length - 1];
+  const last = all[0];
 
   return (
     <div>
-      <WorkshopHero onViewArchive={() => scrollTo(archiveRef)} />
-      <StatsSection />
-      <FeaturedSection />
-      <ArchiveSection ref={archiveRef} />
-      <MissionSection />
+      <Hero count={all.length} from={first.dateLabel} to={last.dateLabel} />
+      <FeaturedSection items={featured} />
+      <ArchiveSection items={archive} />
+      <ResultsSection />
       <TopicsSection />
       <ClearSection />
-      <FeedbackSection />
-      <LearnSection />
-      <ResearchSection />
-      <AudienceSection />
       <HostSection />
-      <InstructorSection />
     </div>
   );
 }
 
-function WorkshopHero({
-  onViewArchive,
-}: {
-  onViewArchive: () => void;
-}) {
+function Hero({ count, from, to }: { count: number; from: string; to: string }) {
   return (
-    <section className="relative w-full overflow-hidden flex items-center justify-center">
-      <div className="absolute inset-0 bg-background" />
-
-      <div className="relative z-10 mx-auto max-w-4xl px-6 pt-40 pb-12 text-center">
-        <Reveal delay={100}>
-          <h1 className="mt-6 font-display text-[clamp(2.8rem,7vw,6rem)] font-light tracking-[-0.03em] leading-[1.02] text-balance">
-            Workshop{" "}
-            <span className="text-foreground/45">Archive</span>
-          </h1>
-        </Reveal>
-
-        <Reveal delay={200}>
-          <p className="mt-6 max-w-xl mx-auto text-base sm:text-lg text-muted-foreground leading-relaxed text-pretty">
-            Every free, student-led Can You Trust AI? session so far, with the people who joined us along the way.
-          </p>
-        </Reveal>
-
-        <Reveal delay={320}>
-          <p className="mt-5 max-w-lg mx-auto text-sm text-muted-foreground/70 leading-relaxed text-pretty">
-            Participants compare AI answers, check what sources actually say, and practice
-            deciding when an answer needs more scrutiny.
-          </p>
-        </Reveal>
-
-        <Reveal delay={440}>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Button variant="primary" onClick={onViewArchive}>
-              Browse the archive
-              <span className="opacity-75">↓</span>
-            </Button>
-
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function MissionSection() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-24">
+    <section className="mx-auto max-w-4xl px-6 pt-40 pb-8 text-center">
       <Reveal>
-        <div className="relative overflow-hidden rounded-[2rem] bg-white border border-black/5 shadow-sm p-12 md:p-20">
-          <div className="max-w-3xl">
-            <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">THE MISSION</div>
-            <h2 className="mt-5 font-display text-4xl md:text-5xl font-light tracking-tight leading-[1.06] text-balance">
-              Bringing AI Safety Research
-              <br />
-              <span className="text-foreground/50">to the Public</span>
-            </h2>
-            <p className="mt-7 text-base text-muted-foreground leading-relaxed max-w-2xl">
-              These workshops translate research on AI deception, trust, reasoning, hallucinations, and
-              reliability into accessible public education. Participants learn not only what AI can do,
-              but where it fails, why those failures happen, and how to recognize unreliable or misleading
-              outputs before relying on them.
-            </p>
-            <p className="mt-4 text-base text-muted-foreground leading-relaxed max-w-2xl">
-              Rather than discussing AI conceptually, every session is highly interactive. Participants
-              observe real examples of AI reasoning, hallucinations, fabricated citations, and
-              confidence mismatches. Through guided demonstrations and audience participation, they build
-              practical skills they can use immediately.
-            </p>
-          </div>
+        <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">FREE, RESEARCH-BACKED, YOUTH-LED</div>
+        <h1 className="mt-5 font-display text-[clamp(2.6rem,7vw,5rem)] font-semibold tracking-tight leading-[1.03] text-balance">
+          Workshop <span className="text-foreground/45">Archive</span>
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-base sm:text-lg text-muted-foreground leading-relaxed text-pretty">
+          Every Can You Trust AI? session so far, with the people who joined us along the way.
+        </p>
+        <p className="mt-3 text-sm text-muted-foreground/80">
+          {count} documented workshops, {from} to {to}
+        </p>
+      </Reveal>
+      <Reveal delay={120}>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#archive"
+            className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-medium tracking-wide text-primary-foreground shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+          >
+            Browse the archive <span aria-hidden="true">↓</span>
+          </a>
+          <Button href="/host" variant="ghost">Host a workshop</Button>
         </div>
       </Reveal>
     </section>
   );
 }
 
-function LearnSection() {
+function FeaturedSection({ items }: { items: Workshop[] }) {
+  if (items.length === 0) return null;
   return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
-      <Reveal>
-        <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">CURRICULUM</div>
-        <h2 className="mt-5 font-display text-4xl md:text-5xl font-light tracking-tight leading-[1.06] max-w-3xl text-balance">
-          What Participants Learn
-        </h2>
-      </Reveal>
-
-      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {LEARN_CARDS.map((card, i) => (
-          <Reveal key={card.title} delay={i * 80}>
-            <LearnCard {...card} />
-          </Reveal>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function LearnCard({ icon, title, body }: { icon: string; title: string; body: string }) {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <article
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      className="bg-white border border-black/5 shadow-sm group relative h-full overflow-hidden rounded-3xl p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-md cursor-default"
-    >
-      <div className="absolute -top-16 -right-16 h-32 w-32 rounded-full bg-accent/6 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-      <div
-        className="font-mono text-xl transition-colors duration-300"
-        style={{ color: hovered ? "var(--primary)" : "color-mix(in oklab, var(--foreground) 30%, transparent)" }}
-      >
-        {icon}
-      </div>
-      <h3 className="mt-5 font-display text-[1.15rem] tracking-tight leading-snug">{title}</h3>
-      <p className="mt-3 text-sm text-muted-foreground leading-[1.7]">{body}</p>
-    </article>
-  );
-}
-
-function ResearchSection() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-24">
-      <div className="grid gap-12 lg:grid-cols-2 items-center">
-        <Reveal>
-          <div>
-            <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">RESEARCH CONNECTION</div>
-            <h2 className="mt-5 font-display text-4xl md:text-5xl font-light tracking-tight leading-[1.06] text-balance">
-              Based on Real AI Deception Research
-            </h2>
-            <p className="mt-7 text-base text-muted-foreground leading-relaxed">
-              The workshops are connected to WOLF, a research project studying deception, trust,
-              suspicion, and detection in multi-agent AI systems. In WOLF, AI agents interact in a
-              Werewolf-style environment where some agents must hide their true role while others
-              attempt to identify deception.
-            </p>
-            <p className="mt-4 text-base text-muted-foreground leading-relaxed">
-              Participants learn what findings like this reveal about AI reliability, trust, and the
-              future of safer AI systems.
-            </p>
-            <div className="mt-8">
-              <Button href="/wolf/research" variant="ghost">
-                Explore the research
-                <span className="opacity-70">→</span>
-              </Button>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={160}>
-          <div className="relative overflow-hidden rounded-3xl bg-white border border-black/5 shadow-sm p-12 text-center">
-            <div className="font-mono text-[11px] tracking-[0.3em] text-primary/70 mb-6">WOLF EXPERIMENT FINDING</div>
-            <div
-              className="font-display font-light leading-none tracking-[-0.04em]"
-              style={{ fontSize: "clamp(5rem,14vw,9rem)", color: "var(--primary)" }}
-            >
-              31%
-            </div>
-            <p className="mt-5 text-sm font-mono tracking-[0.14em] text-muted-foreground/70 uppercase">
-              Werewolf-role turns that were deceptive
-            </p>
-            <div className="mt-6 h-px hairline" />
-            <p className="mt-6 text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto">
-              In WOLF's simulated Werewolf games, agents playing werewolves made deceptive statements in
-              about 1 in 3 turns across 100 runs. This describes that game setup, not AI systems in general.
-            </p>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function AudienceSection() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
-      <Reveal>
-        <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">WHO ATTENDS</div>
-        <h2 className="mt-5 font-display text-4xl md:text-5xl font-light tracking-tight leading-[1.06] max-w-3xl text-balance">
-          Designed for Different Audiences
-        </h2>
-      </Reveal>
-
-      <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {AUDIENCES.map((a, i) => (
-          <Reveal key={a.label} delay={i * 90}>
-            <article className="bg-white border border-black/5 shadow-sm group relative h-full overflow-hidden rounded-3xl p-7 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-md cursor-default">
-              <div className="absolute -bottom-12 -left-12 h-28 w-28 rounded-full bg-primary/5 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-              <div className="font-mono text-[10px] tracking-[0.32em] text-primary/75 mb-5">
-                {String(i + 1).padStart(2, "0")}
+    <section className={SECTION} aria-labelledby="featured">
+      <div className="sr-only" id="featured">Featured workshops</div>
+      <div className="grid gap-6 md:grid-cols-2">
+        {items.map((w, i) => (
+          <Reveal key={w.slug} delay={i * 80} className="h-full">
+            <article className={`${CARD} flex h-full flex-col overflow-hidden`}>
+              <WorkshopPhoto workshop={w} eager className="aspect-[4/3] w-full overflow-hidden" />
+              <div className="flex flex-1 flex-col p-7 md:p-8">
+                <div className="font-mono text-[11px] tracking-[0.25em] text-primary/80">FEATURED</div>
+                <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight leading-snug">
+                  <Link to="/workshops/$slug" params={{ slug: w.slug }} className="hover:text-primary transition-colors">
+                    {w.title}
+                  </Link>
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {w.dateLabel}, {w.location}
+                </p>
+                <p className="mt-1 text-xs font-medium text-primary">{w.deliveryLabel}</p>
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed line-clamp-3">{w.recap}</p>
+                <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                  <Button href={`/workshops/${w.slug}`} variant="primary">Read the recap</Button>
+                  {w.verification?.[0] && (
+                    <Button href={w.verification[0].url} variant="ghost" target="_blank" rel="noopener noreferrer">
+                      Library listing ↗
+                    </Button>
+                  )}
+                </div>
               </div>
-              <h3 className="font-display text-xl tracking-tight">{a.label}</h3>
-              <p className="mt-4 text-sm text-muted-foreground leading-[1.7]">{a.focus}</p>
             </article>
           </Reveal>
         ))}
@@ -244,99 +124,59 @@ function AudienceSection() {
   );
 }
 
-function StatsSection() {
+function ArchiveSection({ items }: { items: Workshop[] }) {
   return (
-    <section className="mx-auto max-w-5xl px-6 py-12">
-      <ImpactStrip />
-    </section>
-  );
-}
-
-function FeaturedSection() {
-  const featured = sortedWorkshops().find((w) => w.featured);
-  if (!featured) return null;
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-12">
-      <Reveal>
-        <article className="grid overflow-hidden rounded-3xl border border-black/5 bg-white shadow-sm md:grid-cols-2">
-          <WorkshopPhoto workshop={featured} className="min-h-64 w-full overflow-hidden" />
-          <div className="p-8 md:p-12">
-            <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">FEATURED</div>
-            <h2 className="mt-4 font-display text-3xl tracking-tight leading-snug">{featured.title}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{featured.dateLabel}, {featured.location}</p>
-            <p className="mt-5 text-sm text-muted-foreground leading-relaxed">{featured.recap}</p>
-            <div className="mt-7">
-              <Button href={`/workshops/${featured.slug}`} variant="ghost">Read the recap →</Button>
-            </div>
-          </div>
-        </article>
-      </Reveal>
-    </section>
-  );
-}
-
-const ArchiveSection = function ArchiveSection({
-  ref,
-}: {
-  ref: React.RefObject<HTMLElement | null>;
-}) {
-  const all = sortedWorkshops().filter((w) => !w.featured);
-  return (
-    <section ref={ref} className="mx-auto max-w-7xl px-6 py-24 scroll-mt-24">
-      <Reveal>
-        <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">ARCHIVE</div>
-        <h2 className="mt-5 font-display text-4xl md:text-5xl font-light tracking-tight leading-[1.06] max-w-3xl text-balance">
-          Every workshop, newest first
-        </h2>
-      </Reveal>
-
-      <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {all.map((w, i) => (
-          <Reveal key={w.slug} delay={i * 70}>
+    <section id="archive" className={`${SECTION} scroll-mt-24`}>
+      <SectionHeader eyebrow="ARCHIVE" title="Every other session, newest first" />
+      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {items.map((w, i) => (
+          <Reveal key={w.slug} delay={i * 60} className="h-full">
             <EventCard w={w} />
           </Reveal>
         ))}
       </div>
     </section>
   );
-};
+}
 
 function EventCard({ w }: { w: Workshop }) {
   const deck = deckForWorkshop(w.slug);
   return (
-    <article className="bg-white border border-black/5 shadow-sm group relative flex h-full flex-col overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-1.5 hover:shadow-md">
-      <WorkshopPhoto workshop={w} className="aspect-[4/3] w-full overflow-hidden" />
-      <div className="flex flex-1 flex-col p-7">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[10.5px] tracking-[0.18em] text-muted-foreground/70">
-          <span>{w.dateLabel}</span>
-          <span className="h-3 w-px bg-black/10" aria-hidden="true" />
-          <span>{w.format}</span>
-        </div>
-        <Link to="/workshops/$slug" params={{ slug: w.slug }} className="mt-3 hover:text-primary transition-colors">
-          <h3 className="font-display text-xl tracking-tight leading-snug">{w.title}</h3>
-        </Link>
-        <p className="mt-2 text-xs text-muted-foreground">{w.location}</p>
+    <article className={`${CARD} group flex h-full flex-col overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md`}>
+      <WorkshopPhoto workshop={w} className="aspect-[16/9] w-full overflow-hidden" />
+      <div className="flex flex-1 flex-col p-6">
+        {w.images.length > 0 && (
+          <div className="font-mono text-[10.5px] tracking-[0.18em] text-muted-foreground/80">
+            {w.dateLabel.toUpperCase()}
+          </div>
+        )}
+        <h3 className={`${w.images.length > 0 ? "mt-2 " : ""}font-display text-lg font-semibold tracking-tight leading-snug`}>
+          <Link to="/workshops/$slug" params={{ slug: w.slug }} className="hover:text-primary transition-colors">
+            {w.title}
+          </Link>
+        </h3>
+        <p className="mt-1 text-xs text-muted-foreground">{w.deliveryLabel}</p>
         {w.guest && (
-          <p className="mt-2 text-xs text-primary">
+          <p className="mt-1 text-xs text-primary">
             {w.guest.credit}: {w.guest.name}
           </p>
         )}
-        <p className="mt-4 text-sm text-muted-foreground leading-relaxed line-clamp-4">{w.recap}</p>
-        <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-5">
+        <p className="mt-3 text-sm text-muted-foreground leading-relaxed line-clamp-3">{w.recap}</p>
+        <div className="mt-auto flex flex-wrap items-center gap-3 pt-5">
           <Link
             to="/workshops/$slug"
             params={{ slug: w.slug }}
-            className="inline-flex items-center gap-2 text-xs font-mono tracking-[0.18em] text-primary/80 hover:text-primary transition-colors"
+            className="text-xs font-medium text-primary hover:underline"
           >
-            Read the recap <span aria-hidden="true">→</span>
+            Read the recap →
           </Link>
           {deck && (
             <Link
               to="/slides/$deck"
               params={{ deck: deck.id }}
-              className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/15 transition-colors"
+              className="rounded-full bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary hover:bg-primary/15 transition-colors"
             >
-              View slides <span aria-hidden="true">→</span>
+              View slides
             </Link>
           )}
         </div>
@@ -345,22 +185,47 @@ function EventCard({ w }: { w: Workshop }) {
   );
 }
 
+function ResultsSection() {
+  const items: { value: string; label: string }[] = [
+    { value: String(SESSIONS_HOSTED), label: "Workshops documented" },
+    { value: String(TOTAL_SLIDES), label: `Slides across ${DECK_COUNT} decks` },
+    { value: `${SURVEY.average}/${SURVEY.outOf}`, label: "Average helpfulness" },
+    { value: `${SURVEY.betterUnderstandPercent}%`, label: "Said they understood AI better" },
+  ];
+  return (
+    <section className={SECTION}>
+      <Reveal>
+        <div className="rounded-3xl bg-surface-2 p-8 md:p-10">
+          <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+            {items.map((s) => (
+              <div key={s.label} className="text-center">
+                <div className="font-display text-3xl md:text-4xl font-semibold text-primary">{s.value}</div>
+                <div className="mt-1 text-xs uppercase tracking-wide text-muted-foreground">{s.label}</div>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-muted-foreground leading-relaxed">
+            Survey results come from {SURVEY.responses} closing-form responses. {SURVEY.caveat}{" "}
+            <Link to="/impact" className="text-primary underline underline-offset-2">See methodology</Link>
+          </p>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
 function TopicsSection() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
-      <Reveal>
-        <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">TOPICS WE TEACH</div>
-        <h2 className="mt-5 font-display text-4xl md:text-5xl font-light tracking-tight leading-[1.06] max-w-3xl text-balance">
-          What a session can cover
-        </h2>
-        <p className="mt-4 max-w-2xl text-sm text-muted-foreground leading-relaxed">
-          These are curriculum topics. Dated sessions above are the ones that have happened.
-        </p>
-      </Reveal>
+    <section className={SECTION}>
+      <SectionHeader
+        eyebrow="TOPICS"
+        title="What a session can cover"
+        intro="For students, educators, families, and libraries. These are curriculum topics; the dated sessions above are the ones that have happened."
+      />
       <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {WORKSHOP_TOPICS.map((t, i) => (
-          <Reveal key={t.title} delay={i * 50}>
-            <div className="h-full rounded-2xl border border-black/5 bg-white p-6 shadow-sm">
+          <Reveal key={t.title} delay={i * 40} className="h-full">
+            <div className={`${CARD} h-full p-6`}>
               <h3 className="font-display text-base font-semibold tracking-tight leading-snug">{t.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{t.body}</p>
             </div>
@@ -371,19 +236,14 @@ function TopicsSection() {
   );
 }
 
-function ClearSection() {
+function ClearSection(): ReactNode {
   return (
-    <section id="clear" className="mx-auto max-w-7xl px-6 py-16 scroll-mt-24">
-      <Reveal>
-        <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">THE CLEAR METHOD</div>
-        <h2 className="mt-5 font-display text-4xl md:text-5xl font-light tracking-tight leading-[1.06] max-w-3xl text-balance">
-          How we ask, and how we check
-        </h2>
-      </Reveal>
+    <section id="clear" className={`${SECTION} scroll-mt-24`}>
+      <SectionHeader eyebrow="THE CLEAR METHOD" title="How we ask, and how we check" />
       <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {CLEAR_STEPS.map((s, i) => (
-          <Reveal key={s.letter} delay={i * 60}>
-            <li className="h-full list-none rounded-2xl border border-black/5 bg-white p-5 shadow-sm">
+          <Reveal key={s.letter} delay={i * 50} className="h-full">
+            <li className={`${CARD} h-full list-none p-5`}>
               <div className="font-display text-3xl font-semibold text-primary" aria-hidden="true">{s.letter}</div>
               <h3 className="mt-2 font-display text-base font-semibold tracking-tight">{s.name}</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.body}</p>
@@ -391,105 +251,38 @@ function ClearSection() {
           </Reveal>
         ))}
       </ol>
-      <p className="mt-5 text-xs text-muted-foreground">{CLEAR_NOTE}</p>
-    </section>
-  );
-}
-
-function FeedbackSection() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
-      <Reveal>
-        <div className="font-mono text-[11px] tracking-[0.3em] text-primary/80">ATTENDEE FEEDBACK</div>
-        <h2 className="mt-5 font-display text-4xl md:text-5xl font-light tracking-tight leading-[1.06] max-w-3xl text-balance">
-          What people told us afterward
-        </h2>
-      </Reveal>
-      <div className="mt-10 grid gap-4 sm:grid-cols-3">
-        <FeedbackStat value={`${FEEDBACK.averageHelpful}/${FEEDBACK.outOf}`} label="Average rating for how helpful the workshop was" />
-        <FeedbackStat value={`${FEEDBACK.betterUnderstandPercent}%`} label="Said they better understand how AI works now" />
-        <FeedbackStat value={String(FEEDBACK.responses)} label="Closing-form responses" />
-      </div>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
-        {FEEDBACK.quotes.map((q) => (
-          <figure key={q} className="rounded-2xl border border-black/5 bg-white p-6 shadow-sm">
-            <blockquote className="text-sm text-foreground/85 leading-relaxed">“{q}”</blockquote>
-            <figcaption className="mt-3 text-xs text-muted-foreground">Workshop attendee, closing form</figcaption>
-          </figure>
-        ))}
+      <div className="mt-6 flex flex-wrap items-center gap-4">
+        <Button href="/clear" variant="ghost">Open the printable CLEAR guide →</Button>
+        <p className="text-xs text-muted-foreground">{CLEAR_NOTE}</p>
       </div>
     </section>
-  );
-}
-
-function FeedbackStat({ value, label }: { value: string; label: string }) {
-  return (
-    <div className="rounded-2xl border border-black/5 bg-white p-6 text-center shadow-sm">
-      <div className="font-display text-3xl sm:text-4xl font-semibold text-primary">{value}</div>
-      <div className="mt-2 text-xs uppercase tracking-wide text-muted-foreground">{label}</div>
-    </div>
   );
 }
 
 function HostSection() {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
+    <section className={`${SECTION} pb-28`}>
       <Reveal>
         <div className="rounded-3xl bg-primary p-10 md:p-14 text-primary-foreground">
-          <h2 className="font-display text-3xl md:text-4xl font-light tracking-tight max-w-2xl text-balance">
+          <h2 className="max-w-2xl font-display text-3xl md:text-4xl font-semibold tracking-tight text-balance">
             Want a workshop for your school, library, or group?
           </h2>
           <p className="mt-4 max-w-xl opacity-90 leading-relaxed">
             Sessions are free and need no technical background.
           </p>
-          <div className="mt-7">
+          <div className="mt-7 flex flex-wrap gap-3">
             <Link
-              to="/contact"
+              to="/host"
               className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-medium text-primary transition hover:-translate-y-0.5 hover:shadow-md"
             >
-              Ask about hosting
+              Host a workshop
             </Link>
-          </div>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
-function InstructorSection() {
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
-      <Reveal>
-        <div className="relative overflow-hidden rounded-3xl bg-white border border-black/5 shadow-sm p-10 md:p-14">
-          <div className="grid gap-10 md:grid-cols-[auto_1fr] items-start">
-            <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl bg-surface-2 border border-black/5">
-              <div className="absolute inset-0 grid place-items-center">
-                <span className="font-display text-4xl text-primary/70 select-none">M</span>
-              </div>
-            </div>
-
-            <div>
-              <div className="font-mono text-[10px] tracking-[0.3em] text-muted-foreground">FOUNDER &amp; INSTRUCTOR</div>
-              <h2 className="mt-2 font-display text-3xl md:text-4xl font-light tracking-tight">
-                Led by Mrinal Agarwal
-              </h2>
-              <p className="mt-5 max-w-2xl text-sm text-muted-foreground leading-relaxed">
-                Mrinal Agarwal is a senior at Emerald High School in Dublin, California, and an AI safety
-                and interpretability researcher. He designed the curriculum, drafted the slides and
-                practice exercises, coordinated outreach and registration, and brought in guest speakers
-                for each session. His WOLF paper on AI deception was a spotlight at the NeurIPS 2025 MTI-LLM Workshop.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-2">
-                {TAGS.map((tag) => (
-                  <span
-                    key={tag}
-                    className="bg-white border border-black/5 shadow-sm rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.2em] text-foreground/70"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <Link
+              to="/press"
+              className="inline-flex items-center rounded-full border border-white/50 px-6 py-3 text-sm font-medium transition hover:-translate-y-0.5"
+            >
+              Press kit
+            </Link>
           </div>
         </div>
       </Reveal>
