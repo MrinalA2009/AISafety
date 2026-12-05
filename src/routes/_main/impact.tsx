@@ -6,9 +6,6 @@ import { seo, SITE_URL } from "../../lib/seo";
 import { assetUrl } from "../../lib/assetUrl";
 import {
   SURVEY,
-  IN_PERSON_SESSIONS,
-  REMOTE_SESSIONS,
-  REMOTE_CLASSROOM_SESSIONS,
   DOCUMENTED_COUNTRIES,
   TOTAL_SLIDES,
   DECK_COUNT,
@@ -75,26 +72,14 @@ function ImpactPage() {
         </p>
       </Reveal>
 
-      {/* One-minute summary */}
       <Reveal delay={80}>
-        <section aria-label="Summary" className="mt-10 rounded-3xl bg-surface-2 p-6 sm:p-8">
-          <h2 className="font-display text-lg font-semibold">In one minute</h2>
-          <ul className="mt-3 grid gap-2 text-sm text-foreground/85 sm:grid-cols-2">
-            <li>{WORKSHOPS.length} workshops documented, Jul 11 to Nov 21, 2026</li>
-            <li>{IN_PERSON_SESSIONS} in person at the Dublin Library, {REMOTE_CLASSROOM_SESSIONS} classroom in India taught over Zoom, {REMOTE_SESSIONS} online</li>
-            <li>{FEEDBACK.responses} closing-form responses: {SURVEY.average}/{SURVEY.outOf} helpful, {SURVEY.betterUnderstandPercent}% said they understood AI better (self-reported)</li>
-            <li>{DECK_COUNT} slide decks, {TOTAL_SLIDES} slides, public</li>
-            <li>Participants and countries counted from registration details</li>
-            <li>Built on the founder's published research: WOLF, a NeurIPS 2025 MTI-LLM Workshop spotlight</li>
-          </ul>
-          <nav aria-label="On this page" className="mt-5 flex flex-wrap gap-2">
-            {SECTIONS.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="rounded-full border border-black/10 bg-white px-3 py-1 text-xs hover:border-primary hover:text-primary">
-                {label}
-              </a>
-            ))}
-          </nav>
-        </section>
+        <nav aria-label="On this page" className="mt-10 flex flex-wrap gap-2">
+          {SECTIONS.map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs transition hover:border-primary hover:text-primary">
+              {label}
+            </a>
+          ))}
+        </nav>
       </Reveal>
 
       <section className="mt-16" aria-labelledby="mission">
